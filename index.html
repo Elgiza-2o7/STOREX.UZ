@@ -1,12 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STOREX.UZ</title>
-     <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<title>Local Shop</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <p><h1 class="asosiy">STOREX.UZ </h1></p>
+
+<!-- Search -->
+<header class="top">
+  <input type="text" id="search" placeholder="🔍 Nima qidiryapsiz?">
+  <input type="number" id="distance" placeholder="📍 Masofa (km)">
+  <button onclick="filterShops()">Search</button>
+</header>
+
+<!-- Shops -->
+<section id="shops"></section>
+
+<!-- Shop view -->
+<section id="shopView" style="display:none;"></section>
+
+<script src="script.js"></script>
+<script>let userLocation = null;
+
+    // Location olish (birinchi kirganda)
+    window.onload = function() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          userLocation = pos.coords;
+          loadShops();
+        });
+      } else {
+        loadShops();
+      }
+    };
+    
+    // Demo shoplar
+    let shops = [
+      {
+        name: "Fashion Store",
+        distance: 1,
+        followers: 0,
+        products: [
+          {name:"T-shirt", price:"$10"},
+          {name:"Jeans", price:"$25"}
+        ]
+      },
+      {
+        name: "Style Shop",
+        distance: 3,
+        followers: 0,
+        products: [
+          {name:"Jacket", price:"$40"},
+          {name:"Shoes", price:"$30"}
+        ]
+      },
+      {
+        name: "Modern Wear",
+        distance: 5,
+        followers: 0,
+        products: [
+          {name:"Hoodie", price:"$20"}
+        ]
+      }
+    ];
+    
+    // Shoplarni chiqarish
+    function loadShops(list = shops) {
+      let container = document.getElementById("shops");
+      container.innerHTML = "";
+    
+      list.forEach((shop, index) => {
+        container.innerHTML += `
+          <div class="shop" onclick="openShop(${index})">
+            <h3>${shop.name}</h3>
+            <p>${shop.distance} km away</p>
+            <p>👥 ${shop.followers}</p>
+          </div>
+        `;
+      });
+    }
+    
+    // Qidiruv + masofa filter
+    function filterShops() {
+      let text = document.getElementById("search").value.toLowerCase();
+      let dist = document.getElementById("distance").value;
+    
+      let filtered = shops.filter(s => {
+        return (
+          s.name.toLowerCase().includes(text) &&
+          (dist === "" || s.distance <= dist)
+        );
+      });
+    
+      loadShops(filtered);
+    }
+    
+    // Shop ichiga kirish
+    function openShop(index) {
+      let shop = shops[index];
+    
+      document.getElementById("shops").style.display = "none";
+      let view = document.getElementById("shopView");
+      view.style.display = "block";
+    
+      let html = `
+        <button onclick="back()">⬅ Back</button>
+        <h2>${shop.name}</h2>
+        <button onclick="follow(${index})">⭐ Follow</button>
+        <p>Followers: ${shop.followers}</p>
+        <h3>Products</h3>
+      `;
+    
+      shop.products.forEach(p => {
+        html += `
+          <div class="product">
+            <h4>${p.name}</h4>
+            <p>${p.price}</p>
+          </div>
+        `;
+      });
+    
+      view.innerHTML = html;
+    }
+    
+    // Orqaga qaytish
+    function back() {
+      document.getElementById("shopView").style.display = "none";
+      document.getElementById("shops").style.display = "flex";
+    }
+    
+    // Follow (obuna)
+    function follow(index) {
+      shops[index].followers++;
+      alert("Followed!");
+      openShop(index);
+    }</script>
+
 </body>
+</html>
+          
+
+
+
+
+
+
+
+
+
+
+
+
+         
+</body>
+
 </html>

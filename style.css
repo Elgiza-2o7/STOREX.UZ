@@ -1,4 +1,50 @@
-.asosiy{
-    text-align: center;
-    
-}
+body {
+    margin:0;
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+  }
+  
+  /* Top */
+  .top {
+    display:flex;
+    gap:10px;
+    padding:15px;
+    background:black;
+  }
+  
+  .top input {
+    padding:10px;
+  }
+  
+  /* Shops */
+  #shops {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+  }
+  
+  .shop {
+    background:#1e293b;
+    padding:20px;
+    width:200px;
+    border-radius:10px;
+    cursor:pointer;
+  }
+  
+  .shop:hover {
+    background:#334155;
+  }
+  
+  /* Shop inside */
+  #shopView {
+    padding:20px;
+  }
+  
+  .product {
+    background:#1e293b;
+    margin:10px;
+    padding:10px;
+    border-radius:10px;
+  }
